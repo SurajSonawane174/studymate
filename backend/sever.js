@@ -19,6 +19,7 @@ const hackathonRoutes = require('./routes/hackathonRoutes')
 const announcementRoutes = require('./routes/announcementRoutes')
 const careerRoutes = require('./routes/careerRoutes');
 const scholarshipRoutes = require('./routes/scholarshipRoutes')
+const moodleRoutes = require('./routes/moodleRoutes');
 
 const app = express();
 const port = 8080;
@@ -77,6 +78,7 @@ app.use("/api/hackathons", hackathonRoutes);
 app.use("/api/announcements", announcementRoutes);
 app.use("/api/careers", careerRoutes);
 app.use("/api/scholarships", scholarshipRoutes);
+app.use('/api/moodle', moodleRoutes);
 
 app.listen(port, ()=> {
     console.log(`🚀 Server running on port: ${port}`);

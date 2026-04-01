@@ -89,6 +89,9 @@ const Navbar = () => {
         <Link to="/events" className="hover:text-gray-400">
           Events
         </Link>
+        <Link to="/academic-profile" className="hover:text-gray-400">
+          Acadmics
+        </Link>
 
         {/* Important Links Dropdown */}
         <div

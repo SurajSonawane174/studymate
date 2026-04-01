@@ -27,6 +27,10 @@ const userSchema = new mongoose.Schema({
     linkedin: { type: String, default: '' },
     instagram: { type: String, default: '' }
   },
+  moodleToken: { 
+    type: String, 
+    default: null 
+  },
   bookmarkedMaterials: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Material' }],
   isActive: { type: Boolean, default: true }
 }, {

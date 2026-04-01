@@ -21,6 +21,8 @@ import UploadMaterial from "./pages/Material/UploadMaterial";
 import Careers from "./pages/Careers/Careers";
 import StudentStorySubmit from "./pages/Careers/StudentStorySubmit";
 import Scholarships from "./pages/Scholarships/Scholarships";
+import AcademicProfile from "./pages/AcademicProfile/AcademicProfile";
+import MoodleExplorer from "./pages/moodle/MoodleExplorer";
 
 // IMPORT THE BOUNCER COMPONENT
 import ProtectedRoute from "./pages/auth/ProtectedRoute"; 
@@ -44,6 +46,8 @@ function App() {
         <Route path="/placement" element={<ProtectedRoute><Careers /></ProtectedRoute>} />
         <Route path="/share-experience/:token" element={<ProtectedRoute><StudentStorySubmit /></ProtectedRoute>} />
         <Route path="/scholarships" element={<ProtectedRoute><Scholarships /></ProtectedRoute>} />
+        <Route path="/academic-profile" element={<ProtectedRoute><AcademicProfile /></ProtectedRoute>} />
+        <Route path="/academic-god-mode" element={<ProtectedRoute><MoodleExplorer /></ProtectedRoute>} />
         {/* <Route path="/placement" element={<ProtectedRoute><Placement /></ProtectedRoute>} /> */}
         {/* <Route path="/notice" element={<ProtectedRoute><NoticeBoard /></ProtectedRoute>} /> */}
         <Route path="/Profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
