@@ -1,0 +1,73 @@
+[
+  {
+    "_id": "651d8b94f3b5e4b6c8a7f2e1",
+    "material": "papers",
+    "title": "Data Structures & Algorithms End Semester Paper",
+    "link": "https://example.com/papers/cse-ds-endsem-2023.pdf",
+    "description": "The official end-semester examination paper for the Data Structures course held in December 2023.",
+    "subject": "Data Structures & Algorithms",
+    "shortname": "DSA",
+    "branch": "CSE",
+    "sem": "3",
+    "academicYear": "2023-2024",
+    "studentYear": "2nd",
+    "uploadedBy": "AdminUser",
+    "paperType": "question_paper",
+    "examType": "end_semester",
+    "university": "Tech University of India",
+    "paperYear": 2023,
+    "totalMarks": 100,
+    "__v": 0
+  },
+  {
+    "_id": "651d8c1af3b5e4b6c8a7f2e2",
+    "material": "papers",
+    "title": "A Novel Approach for Low-Power VLSI Design",
+    "link": "https://example.com/papers/ece-vlsi-research-2024.pdf",
+    "description": "Published research paper on innovative techniques in low-power VLSI circuit design.",
+    "subject": "VLSI Design",
+    "shortname": "VLSI",
+    "branch": "ECE",
+    "sem": "7",
+    "academicYear": "2024-2025",
+    "studentYear": "4th",
+    "uploadedBy": "ProfessorSmith",
+    "paperType": "research_paper",
+    "university": "Global Institute of Science",
+    "paperYear": 2024,
+    "__v": 0
+  },
+  {
+    "_id": "651d8c63f3b5e4b6c8a7f2e3",
+    "material": "book",
+    "title": "Operating System Concepts, 9th Edition",
+    "link": "https://example.com/books/operating-systems-concepts.pdf",
+    "description": "The complete textbook by Silberschatz, Galvin, and Gagne, covering all fundamental OS concepts.",
+    "subject": "Operating Systems",
+    "shortname": "OS",
+    "branch": "IT",
+    "sem": "4",
+    "academicYear": "2022-2023",
+    "studentYear": "2nd",
+    "uploadedBy": "Anonymous",
+    "__v": 0
+  },
+  {
+    "_id": "651d8ca9f3b5e4b6c8a7f2e4",
+    "material": "notes",
+    "title": "Handwritten Notes for Strength of Materials",
+    "link": "https://example.com/notes/me-som-unit1-5.zip",
+    "description": "Scanned, high-quality handwritten notes covering all 5 units for the Strength of Materials (SOM) course.",
+    "subject": "Strength of Materials",
+    "shortname": "SOM",
+    "branch": "ME",
+    "sem": "3",
+    "academicYear": "2023-2024",
+    "studentYear": "2nd",
+    "uploadedBy": "HelpfulSenior",
+    "__v": 0
+  }
+]
+
+surajsonawanecse174_db_user
+x4J2FSkkZPsckCQ9

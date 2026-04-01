@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>API Tester</title>
+</head>
+<body>
+
+  <h2>Register</h2>
+  <input id="reg-username" placeholder="Username">
+  <input id="reg-password" placeholder="Password">
+  <input id="reg-mis" placeholder="MIS">
+  <button onclick="register()">Register</button>
+
+  <h2>Login</h2>
+  <input id="login-username" placeholder="Username">
+  <input id="login-password" placeholder="Password">
+  <button onclick="login()">Login</button>
+
+  <h2>Upload Material</h2>
+  <input type="file" id="file">
+  <button onclick="upload()">Upload</button>
+
+  <h2>Get Materials</h2>
+  <button onclick="getMaterials()">Fetch Materials</button>
+
+  <pre id="output"></pre>
+
+  <script>
+    const API = "http://localhost:8080/api";
+
+    function show(data) {
+      document.getElementById("output").innerText =
+        JSON.stringify(data, null, 2);
+    }
+
+    async function register() {
+      const res = await fetch(`${API}/user/register`, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+          username: document.getElementById("reg-username").value,
+          password: document.getElementById("reg-password").value,
+          mis: document.getElementById("reg-mis").value
+        })
+      });
+      show(await res.json());
+    }
+
+    async function login() {
+      const res = await fetch(`${API}/user/login`, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        credentials: "include", // IMPORTANT for session
+        body: JSON.stringify({
+          username: document.getElementById("login-username").value,
+          password: document.getElementById("login-password").value
+        })
+      });
+      show(await res.json());
+    }
+
+    async function upload() {
+      const fileInput = document.getElementById("file");
+      const formData = new FormData();
+      formData.append("materialFile", fileInput.files[0]);
+
+      const res = await fetch(`${API}/materials/new`, {
+        method: "POST",
+        credentials: "include", // REQUIRED (session)
+        body: formData
+      });
+
+      show(await res.json());
+    }
+
+    async function getMaterials() {
+      const res = await fetch(`${API}/materials`);
+      show(await res.json());
+    }
+  </script>
+
+</body>
+</html>

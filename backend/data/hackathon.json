@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Hackathon 2025",
+    "href": "https://example.com/hackathon-2025",
+    "imageSrc": "https://placehold.co/600x400/000000/FFFFFF?text=Hackathon+2025",
+    "description": "The biggest hackathon of the year. Join us for 48 hours of intense coding, innovation, and fun.",
+    "eventDate": "2025-01-15T09:00:00.000Z",
+    "registrationDeadline": "2025-01-01T23:59:00.000Z"
+  },
+  {
+    "title": "AI Innovation Challenge",
+    "href": "https://example.com/ai-challenge",
+    "imageSrc": "https://placehold.co/600x400/1a1a1a/FFFFFF?text=AI+Challenge",
+    "description": "Push the boundaries of Artificial Intelligence and compete for amazing prizes.",
+    "eventDate": "2025-03-22T10:00:00.000Z",
+    "registrationDeadline": "2025-03-10T23:59:00.000Z"
+  },
+  {
+    "title": "Blockchain Summit & Hack",
+    "href": "https://example.com/blockchain-summit",
+    "imageSrc": "https://placehold.co/600x400/333333/FFFFFF?text=Blockchain+Summit",
+    "description": "Explore the future of decentralized technology and build the next generation of DApps.",
+    "eventDate": "2024-11-10T09:00:00.000Z",
+    "registrationDeadline": "2024-10-25T23:59:00.000Z"
+  }
+]
