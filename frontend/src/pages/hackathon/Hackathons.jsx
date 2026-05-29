@@ -22,19 +22,18 @@ export default function Hackathons() {
   
   // ==========================================
   // AUTHENTICATION STATE
-  // TODO: Replace this with your actual useAuth() context!
   // ==========================================
-const sessionData = sessionStorage.getItem("user");
+  const sessionData = sessionStorage.getItem("user");
   const currentUser = sessionData ? JSON.parse(sessionData) : null;
   
+  // Safely check for admin status
   const isAdmin = currentUser?.role === "admin";
-
-
 
   const initialFormState = {
     title: "", organization: "", description: "", date: "", registrationDeadline: "", 
     mode: "Online", location: "", registrationLink: "", tags: ""
   };
+  
   const [formData, setFormData] = useState(initialFormState);
   const [bannerFile, setBannerFile] = useState(null);
   const [brochureFile, setBrochureFile] = useState(null);
@@ -151,6 +150,16 @@ const sessionData = sessionStorage.getItem("user");
     }
   };
 
+  // --- SAFETY GUARD ---
+  // If session data is somehow entirely missing on this protected route, show a clean loading/auth state.
+  if (sessionData === undefined) {
+    return (
+      <div className="min-h-screen bg-gray-950 flex justify-center items-center">
+        <Loader2 className="w-10 h-10 animate-spin text-purple-500" />
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-gray-950 text-white pt-24 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       
@@ -194,9 +203,8 @@ const sessionData = sessionStorage.getItem("user");
           {hackathons.map((hackathon) => {
             const isClosed = new Date(hackathon.registrationDeadline) < new Date();
             
-            // Check if user is the uploader OR an admin
-            const isUploader = hackathon.postedBy?._id === currentUser?.id || hackathon.postedBy === currentUser?.id;
-            const isAdmin = currentUser?.role === "admin";
+            // Safely check for uploader permissions using optional chaining throughout
+            const isUploader = hackathon.postedBy?._id === currentUser?._id || hackathon.postedBy === currentUser?._id;
             const canManage = isUploader || isAdmin;
             
             return (

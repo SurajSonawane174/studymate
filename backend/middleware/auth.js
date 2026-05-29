@@ -7,9 +7,13 @@ const isLoggedIn = (req, res, next) => {
 
 // Middleware to restrict access to Admins
 const isAdmin = (req, res, next) => {
-  if (req.user && req.user.role === 'admin') {
+  if (req.user && req.user.role === "admin") {
+    console.log(user.role);
+    
     next();
   } else {
+    console.log(user.role);
+    
     res.status(403).json({ message: "Forbidden: Only admins can perform this action." });
   }
 };

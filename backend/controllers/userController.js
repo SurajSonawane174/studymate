@@ -136,7 +136,16 @@ const bookmarkMaterial = async (req, res) => {
     res.status(400).json({ error: error.message });
   }
 };
-
+// --- ADD THIS NEW CONTROLLER FUNCTION ---
+const getCurrentUser = (req, res) => {
+  if (req.isAuthenticated && req.isAuthenticated()) {
+    // req.user is populated by Passport based on the session cookie
+    // We destructure hash and salt so we don't accidentally send secure data to the frontend
+    const { hash, salt, ...safeUser } = req.user._doc || req.user;
+    return res.status(200).json(safeUser);
+  }
+  return res.status(401).json({ message: "Not authenticated" });
+};
 module.exports = {
   registerUser,
   loginUser,
@@ -146,5 +155,6 @@ module.exports = {
   updateUser,
   deleteUser,
   bookmarkMaterial,
-  changePassword
+  changePassword,
+  getCurrentUser
 };

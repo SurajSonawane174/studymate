@@ -3,16 +3,15 @@ const router = express.Router();
 const passport = require('passport');
 const userController = require('../controllers/userController');
 
-
 router.post('/register', userController.registerUser);
 router.post('/login', passport.authenticate('local'), userController.loginUser);
 router.post('/logout', userController.logoutUser);
 
-
 router.post('/:mis/change-password', userController.changePassword);
-// Expects { "materialId": "some_mongodb_id" } in the request body
 router.post('/:mis/bookmark', userController.bookmarkMaterial); 
 
+// --- PUT THE /me ROUTE HERE, BEFORE /:mis ---
+router.get('/me', userController.getCurrentUser);
 
 router.get('/', userController.getAllUsers);
 router.get('/:mis', userController.getUserByMis);
